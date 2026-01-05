@@ -5,6 +5,8 @@ Web-based system developed in Java (Eclipse IDE) that digitalizes the operations
 The platform centralizes route management, fleet control, driver assignments, and attendance monitoring in real time.
 This project was developed as the final integrative project of my 3-year degree program.
 
+https://www.figma.com/design/Pl51xGmLAh95AcUkD7JCsI/Untitled?node-id=0-1&t=rwsimnr3jjTSUWfA-1 
+
 ## 🧠 Key Features
 Role-based access: Administrator / Driver
 Route, bus, and schedule management
