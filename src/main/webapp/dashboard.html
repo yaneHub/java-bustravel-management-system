@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Mi Banca Virtual</title>
+
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="/vendors/feather/feather.css">
+  <link rel="stylesheet" href="/vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="/vendors/css/vendor.bundle.base.css">
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="/vendors/datatables.net-bs4/dataTables.bootstrap4.css">
+  <link rel="stylesheet" type="text/css" href="/js/select.dataTables.min.css">
+  <!-- inject:css -->
+  <link rel="stylesheet" href="/css/vertical-layout-light/style.css">
+  <link rel="shortcut icon" href="/images/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-jQ6nR9+ql9e/bPY0T1T+eY5jHEmJk1BhRquhXqKU7fFS36BpiOCcfJ0Cl6D2K1f+hzS3j1Zs1+uRRN7X0ns0Hg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    /* === NUEVA PALETA DE COLORES CELESTES Y AZULES === */
+    :root {
+      --primary-blue: #1e88e5;
+      --light-blue: #42a5f5;
+      --sky-blue: #4fc3f7;
+      --pale-blue: #b3e5fc;
+      --dark-blue: #1565c0;
+      --accent-blue: #29b6f6;
+      --gradient-primary: linear-gradient(135deg, #1e88e5, #42a5f5);
+      --gradient-secondary: linear-gradient(135deg, #4fc3f7, #29b6f6);
+      --gradient-light: linear-gradient(135deg, #b3e5fc, #e1f5fe);
+      --gradient-dark: linear-gradient(135deg, #1565c0, #1e88e5);
+    }
+
+    /* === MODO OSCURO CON NUEVA PALETA === */
+    body.dark-mode {
+      background-color: #0a1929 !important;
+      color: #e3f2fd !important;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    /* Navbar */
+    body.dark-mode .navbar {
+      background: var(--gradient-dark) !important;
+      color: #e3f2fd !important;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    body.dark-mode .navbar .nav-link,
+    body.dark-mode .navbar .nav-item i {
+      color: #bbdefb !important;
+    }
+
+    body.dark-mode .navbar .nav-link:hover {
+      color: #82b1ff !important;
+    }
+
+    /* Sidebar */
+    body.dark-mode .sidebar {
+      background: linear-gradient(180deg, #0d1b2a, #0a1929) !important;
+      color: #e3f2fd !important;
+      border-right: 1px solid rgba(66, 165, 245, 0.1);
+    }
+
+    body.dark-mode .sidebar .nav-link {
+      color: #bbdefb !important;
+    }
+
+    body.dark-mode .sidebar .nav-link:hover {
+      background-color: #1e3a5f !important;
+      color: #4fc3f7 !important;
+    }
+
+    body.dark-mode .menu-title {
+      color: #81d4fa !important;
+    }
+
+    /* Cards */
+    body.dark-mode .card {
+      background-color: #1e2a3a !important;
+      color: #e3f2fd !important;
+      border: 1px solid rgba(66, 165, 245, 0.1);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Tarjetas con nuevos gradientes azules */
+    .card-tale {
+      background: var(--gradient-primary) !important;
+      color: white !important;
+    }
+
+    .card-dark-blue {
+      background: var(--gradient-dark) !important;
+      color: white !important;
+    }
+
+    .card-light-blue {
+      background: var(--gradient-secondary) !important;
+      color: white !important;
+    }
+
+    .card-light-danger {
+      background: linear-gradient(135deg, #ef5350, #e53935) !important;
+      color: white !important;
+    }
+
+    body.dark-mode .card-tale {
+      background: linear-gradient(135deg, #1976d2, #42a5f5) !important;
+    }
+
+    body.dark-mode .card-dark-blue {
+      background: linear-gradient(135deg, #0d47a1, #1565c0) !important;
+    }
+
+    body.dark-mode .card-light-blue {
+      background: linear-gradient(135deg, #0288d1, #29b6f6) !important;
+    }
+
+    body.dark-mode .card-light-danger {
+      background: linear-gradient(135deg, #d32f2f, #f44336) !important;
+    }
+
+    /* Dropdowns y notificaciones */
+    body.dark-mode .dropdown-menu {
+      background-color: #1e2a3a !important;
+      color: #e3f2fd !important;
+      border: 1px solid rgba(66, 165, 245, 0.1);
+    }
+
+    body.dark-mode .dropdown-item:hover {
+      background-color: #2a3a4d !important;
+    }
+
+    /* Footer */
+    body.dark-mode .footer {
+      background-color: #1e2a3a !important;
+      color: #bbdefb !important;
+      border-top: 1px solid rgba(66, 165, 245, 0.1);
+    }
+
+    /* Botón de cambio de modo */
+    .theme-toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--dark-blue);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.3s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      color: var(--primary-blue);
+    }
+
+    body.dark-mode .theme-toggle-btn {
+      color: #bbdefb;
+    }
+
+    body.dark-mode .theme-toggle-btn:hover {
+      color: #4fc3f7;
+    }
+
+    .theme-toggle-btn i {
+      transition: transform 0.4s ease;
+    }
+
+    body.dark-mode .theme-toggle-btn i {
+      transform: rotate(180deg);
+    }
+  
+    /* Notificaciones */
+    .notification-popup {
+      width: 350px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(30, 136, 229, 0.15);
+      padding: 10px 0;
+      max-height: 380px;
+      overflow-y: auto;
+      font-family: Arial, sans-serif;
+      position: relative;
+      border: 1px solid var(--pale-blue);
+    }
+
+    .notification-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 15px 10px 15px;
+      border-bottom: 1px solid var(--pale-blue);
+    }
+
+    .notification-header h5 {
+      margin: 0;
+      font-weight: 600;
+      color: var(--dark-blue);
+    }
+
+    .notification-header a {
+      font-size: 0.85em;
+      color: var(--primary-blue);
+      text-decoration: none;
+    }
+
+    .notification-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .notification-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 10px 15px;
+      border-bottom: 1px solid var(--pale-blue);
+      cursor: pointer;
+      gap: 10px;
+      transition: background 0.3s ease;
+    }
+
+    .notification-item:hover {
+      background-color: #f1f9ff;
+    }
+
+    .notification-content {
+      flex-grow: 1;
+    }
+
+    .notification-title {
+      margin: 0 0 5px 0;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: var(--dark-blue);
+    }
+
+    .notification-message {
+      margin: 0;
+      font-size: 0.85em;
+      color: #666;
+      line-height: 1.4;
+    }
+
+    .notification-time {
+      font-size: 0.7em;
+      color: var(--light-blue);
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    /* Dark mode para notificaciones */
+    body.dark-mode .notification-popup {
+      background: #1e2a3a;
+      border: 1px solid rgba(66, 165, 245, 0.2);
+    }
+
+    body.dark-mode .notification-header {
+      border-bottom: 1px solid rgba(66, 165, 245, 0.2);
+    }
+
+    body.dark-mode .notification-header h5 {
+      color: #bbdefb;
+    }
+
+    body.dark-mode .notification-header a {
+      color: #4fc3f7;
+    }
+
+    body.dark-mode .notification-item {
+      border-bottom: 1px solid rgba(66, 165, 245, 0.1);
+    }
+
+    body.dark-mode .notification-item:hover {
+      background-color: #2a3a4d;
+    }
+
+    body.dark-mode .notification-title {
+      color: #e3f2fd;
+    }
+
+    body.dark-mode .notification-message {
+      color: #90caf9;
+    }
+
+    body.dark-mode .notification-time {
+      color: #4fc3f7;
+    }
+
+    /* Dropdown container */
+    .dropdown-container {
+      position: relative;
+    }
+
+    #notification-dropdown {
+      position: absolute;
+      top: 60px;
+      right: 0;
+      z-index: 1000;
+    }
+
+    .nav-item.dropdown-container .badge {
+      position: absolute;
+      top: 2px;
+      right: 0px;
+      background-color: #ef5350;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 0.7em;
+    }
+
+    /* Brand Styles */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .mark {
+      background: var(--gradient-primary);
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(30, 136, 229, 0.3);
+    }
+
+    .title {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--dark-blue);
+      line-height: 1;
+    }
+
+    .title .accent {
+      color: var(--primary-blue);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--dark-blue);
+      line-height: 1.1;
+    }
+
+    /* === COLOR PERSONALIZADO PARA ITEM ACTIVO DEL MENÚ === */
+    .sidebar .nav .nav-item.active > .nav-link {
+      background: var(--gradient-primary) !important;
+      color: #fff !important;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+    }
+
+    .sidebar .nav .nav-item.active > .nav-link i {
+      color: #fff !important;
+    }
+
+    .sidebar .nav .nav-item.active > .nav-link:hover {
+      background: var(--gradient-dark) !important;
+    }
+
+    /* Mejoras visuales adicionales */
+    .card {
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(30, 136, 229, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: none;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(30, 136, 229, 0.15);
+    }
+
+    .btn-primary {
+      background: var(--gradient-primary);
+      border: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--gradient-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(30, 136, 229, 0.3);
+    }
+
+    .progress-bar {
+      border-radius: 10px;
+    }
+
+    .bg-primary {
+      background-color: var(--primary-blue) !important;
+    }
+
+    .text-primary {
+      color: var(--primary-blue) !important;
+    }
+
+    /* Tarjeta de bienvenida mejorada */
+    .welcome-card {
+      background: var(--gradient-light);
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 25px;
+      border-left: 5px solid var(--primary-blue);
+    }
+
+    /* Mejoras en las tablas */
+    .table thead th {
+      background-color: var(--pale-blue);
+      color: var(--dark-blue);
+      border-bottom: 2px solid var(--light-blue);
+    }
+
+    /* Efectos de hover en filas de tabla */
+    .table tbody tr:hover {
+      background-color: #f1f9ff;
+    }
+
+    body.dark-mode .table thead th {
+      background-color: #1e3a5f;
+      color: #bbdefb;
+      border-bottom: 2px solid var(--light-blue);
+    }
+
+    body.dark-mode .table tbody tr:hover {
+      background-color: #2a3a4d;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="container-scroller">
+
+    <!-- ====== NAVBAR SUPERIOR ====== -->
+    <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+      <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+        <a class="navbar-brand brand-logo mr-5" href="#">
+          <div class="brand">
+            <div class="mark">TP</div>
+            <div>
+              <div class="title">TAKI<span class="accent">PAY</span></div>
+              <div class="subtitle">Banca Digital</div>
+            </div>
+          </div>
+        </a>
+        <a class="navbar-brand brand-logo-mini" href="#">
+          <div class="mark">TP</div>
+        </a>
+      </div>
+
+      <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+        <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+          <span class="icon-menu"></span>
+        </button>	
+
+        <ul class="navbar-nav navbar-nav-right">
+
+      <!-- ====== NOTIFICACIONES ====== -->
+      <li class="nav-item dropdown dropdown-container">
+          <a class="nav-link position-relative" href="#" id="notification-bell">
+            <i class="fas fa-bell fa-lg"></i>
+            <span class="badge badge-danger" style="position: absolute; top: 0; right: 0; font-size: 0.7em;">3</span>
+          </a>
+          <div id="notification-dropdown" class="dropdown-menu dropdown-menu-right p-0" style="display: none; min-width: 350px;">
+            <div class="notification-popup">
+                Cargando...
+            </div>
+          </div>
+      </li>
+
+          <!-- ====== BOTÓN DE MODO OSCURO ====== -->
+      <li class="nav-item">
+        <button id="themeToggle" class="theme-toggle-btn">
+          <i class="ti-moon"></i>
+          <span id="themeLabel">Modo oscuro</span>
+        </button>
+      </li>
+
+          <!-- ====== PERFIL DE USUARIO ====== -->
+          <li class="nav-item nav-profile dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+        <i class="fa-solid fa-user"></i>
+            <span th:text="${usuario.nombre}">Cliente</span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
+              <a class="dropdown-item">
+                <i class="ti-settings text-primary"></i> Configuración
+              </a>
+              <a class="dropdown-item" th:href="@{/logout}">
+                <i class="ti-power-off text-primary"></i> Cerrar sesión
+              </a>
+            </div>
+          </li>
+        </ul>
+
+        <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+          <span class="icon-menu"></span>
+        </button>
+      </div>
+    </nav>
+
+
+    <!-- ====== CUERPO PRINCIPAL ====== -->
+    <div class="container-fluid page-body-wrapper">
+
+    <!-- Sidebar dinámico -->
+    <nav class="sidebar sidebar-offcanvas" id="sidebar">
+    <div th:if="${#strings.equalsIgnoreCase(#strings.trim(rol), 'ADMIN')}">
+         <div th:replace="fragments/menu-admin :: menu-admin"></div>
+     </div>
+
+     <div th:if="${#strings.equalsIgnoreCase(#strings.trim(rol), 'CLIENTE')}">
+         <div th:replace="~{fragments/menu-cliente :: menu-cliente}"></div>
+     </div>
+    </nav>
+
+      <!-- ====== CONTENIDO PRINCIPAL ====== -->
+      <div class="main-panel">
+        <div class="content-wrapper">
+          <!-- Tarjeta de Bienvenida Mejorada -->
+          <div class="welcome-card">
+            <div class="row">
+              <div class="col-md-12">
+                <h3 class="font-weight-bold" th:text="'Bienvenido, ' + ${usuario.nombre} + '!'">Bienvenido</h3>
+                <h6 class="font-weight-normal mb-0">
+                  Todos los sistemas están operativos. 
+                  <span class="text-primary">¡Disfruta tu banca virtual!</span>
+                </h6>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjetas principales -->
+          <div class="row">
+            <div class="col-md-6 grid-margin stretch-card">
+              <div class="card tale-bg">
+                <div class="card-people mt-auto">
+                  <img src="images/dashboard/people.svg" alt="people">
+                  <div class="weather-info">
+                    <div class="d-flex">
+                      <div>
+                        <h2 class="mb-0 font-weight-normal"><i class="icon-sun mr-2"></i>31<sup>C</sup></h2>
+                      </div>
+                      <div class="ml-2">
+                        <h4 class="location font-weight-normal">TIEMPO</h4>
+                        <h6 class="font-weight-normal">PERÚ</h6>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 grid-margin transparent">
+              <div class="row">
+                <div class="col-md-6 mb-4 stretch-card transparent">
+                  <div class="card card-tale">
+                    <div class="card-body">
+                      <p class="mb-4">Guardadito</p>
+                      <p class="fs-30 mb-2">S/ 540.25</p>
+                      <p>10.00% (30 days)</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4 stretch-card transparent">
+                  <div class="card card-dark-blue">
+                    <div class="card-body">
+                      <p class="mb-4">Último pago</p>
+                      <p class="fs-30 mb-2">450.00</p>
+                      <p>22.00% (30 days)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-4 mb-lg-0 stretch-card transparent">
+                  <div class="card card-light-blue">
+                    <div class="card-body">
+                      <p class="mb-4">Número de Transacciones</p>
+                      <p class="fs-30 mb-2">34040</p>
+                      <p>2.00% (30 days)</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 stretch-card transparent">
+                  <div class="card card-light-danger">
+                    <div class="card-body">
+                      <p class="mb-4">Número de Clientes</p>
+                      <p class="fs-30 mb-2">47033</p>
+                      <p>0.22% (30 days)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Resto del contenido se mantiene igual pero con los nuevos estilos aplicados -->
+          <div class="row">
+            <div class="col-md-12 grid-margin stretch-card">
+              <div class="card position-relative">
+                <div class="card-body">
+                  <div id="detailedReports" class="carousel slide detailed-report-carousel position-static pt-2" data-ride="carousel">
+                    <!-- Contenido del carousel -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 grid-margin stretch-card">
+              <div class="card">
+                <div class="card-body">
+                  <p class="card-title">Detalles de Orden</p>
+                  <!-- Contenido de la tarjeta -->
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 grid-margin stretch-card">
+              <div class="card">
+                <div class="card-body">
+                  <p class="card-title">Reporte de Ventas</p>
+                  <!-- Contenido de la tarjeta -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ====== FOOTER ====== -->
+        <footer class="footer">
+          <div class="d-sm-flex justify-content-center justify-content-sm-between">
+            <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">
+              © 2025 MiBanca Virtual. Todos los derechos reservados.
+            </span>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SCRIPTS ====== -->
+  <script src="/vendors/js/vendor.bundle.base.js"></script>
+  <script src="/vendors/chart.js/Chart.min.js"></script>
+  <script src="/vendors/datatables.net/jquery.dataTables.js"></script>
+  <script src="/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+  <script src="/js/dataTables.select.min.js"></script>
+
+  <script src="/js/off-canvas.js"></script>
+  <script src="/js/hoverable-collapse.js"></script>
+  <script src="/js/template.js"></script>
+  <script src="/js/settings.js"></script>
+  <script src="/js/todolist.js"></script>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+    const body = document.body;
+    const icon = toggleBtn.querySelector("i");
+
+    // Si el usuario ya tenía un modo guardado
+    if (localStorage.getItem("theme") === "dark") {
+      body.classList.add("dark-mode");
+      themeLabel.textContent = "Modo claro";
+      icon.classList.replace("ti-moon", "ti-sun");
+    }
+
+    toggleBtn.addEventListener("click", () => { 
+      body.classList.toggle("dark-mode");
+      const isDark = body.classList.contains("dark-mode");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+      themeLabel.textContent = isDark ? "Modo claro" : "Modo oscuro";
+      icon.classList.toggle("ti-sun");
+      icon.classList.toggle("ti-moon");
+    });
+    
+
+    $(document).ready(function() {
+        const $dropdown = $('#notification-dropdown');
+        const fragmentUrl = '/cliente/notificaciones-fragmento'; 
+
+        $('#notification-bell').on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            if ($dropdown.is(':visible')) {
+                $dropdown.hide();
+                return;
+            }
+
+            $dropdown.show().html('<div class="notification-popup" style="padding: 15px;">Cargando...</div>');
+
+            $.ajax({
+                url: fragmentUrl,
+                type: 'GET',
+                success: function(htmlResponse) {
+                    $dropdown.html(htmlResponse);
+                },
+                error: function() {
+                    $dropdown.html('<div class="notification-popup" style="padding: 15px; color: red;">Error al cargar.</div>');
+                }
+            });
+        });
+
+        // Ocultar el dropdown si se hace clic fuera
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('#notification-bell, #notification-dropdown').length) {
+                $dropdown.hide();
+            }
+        });
+    });
+  </script>
+
+</body>
+</html>
